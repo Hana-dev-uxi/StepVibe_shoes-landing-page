@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="style.css">
+  <title>StepVibe –</title>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#" class="logo">StepVibe</a>
+      <div class="nav-links">
+        <a href="#">Cart (0)</a>
+	    <a href="#">New Arrivals</a>
+        <a href="#">Best Sellers</a>
+        <a href="#">Sale</a>
+       
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Walk your vibe.</h1>
+        <p>Comfort that looks good, lasts long, and feels like it was made just for you.</p>
+	   <a href="#featured" class="btn">Discover the Collection</a>
+      </div>
+      <div class="hero-image">
+       
+        <img src="pchdd.jpg.jpeg" alt="pchd">
+      </div>
+    </div>
+  </section>
+
+  <section class="featured" id="featured">
+    <h2 class="section-title">Featured Right Now</h2>
+
+    <div class="products-grid">
+      <div class="product-card">
+        <img src="black running shoes.jpg" alt="Black running shoes">
+        <div class="product-info">
+          <h3>Velocity Pro</h3>
+          <div class="price">$129</div>
+          <a href="#" class="btn">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="bcs.jpg" alt="Beige casual sneakers">
+        <div class="product-info">
+          <h3>Cloud Everyday</h3>
+          <div class="price">$98</div>
+          <a href="#" class="btn">Add to Cart</a>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img src="white high top sneakers.jpg" alt="White high-top sneakers">
+        <div class="product-info">
+          <h3>Rebel High</h3>
+          <div class="price">$149</div>
+          <a href="#" class="btn">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 StepVibe – Discover your comfort.</p>
+    <p><a href="#">Instagram</a> • <a href="#">TikTok</a> • <a href="#">Contact</a></p>
+  </footer>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+   
+    let cartCount = 0;
+    document.querySelectorAll('.product-card .btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        cartCount++;
+        document.querySelector('.nav-links a[href="#"]').textContent = `Cart (${cartCount})`;
+        alert("Added to cart! (demo)");
+      });
+    });
+  </script>
+
+</body>
+</html>
